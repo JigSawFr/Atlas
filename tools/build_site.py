@@ -44,6 +44,7 @@ import boreale_site as boreale  # noqa: E402
 from boreale_site import LANGUAGES, OG_LOCALES, fill, folder  # noqa: E402
 
 ATLAS = boreale.Site("atlas", os.environ.get("SITE_URL"))
+VERSIONS = {}  # the projects' latest releases, for the menu of Boréale's sites (main())
 SITE_URL = ATLAS.url
 GITHUB = "https://github.com/JigSawFr/Atlas"
 # The platforms, in their order: those the data has are live, the others coming.
@@ -293,7 +294,7 @@ def header(language: str, catalog: dict, root: str, path: str, page: str) -> str
     return ATLAS.header(language, catalog, root, path,
                         links=[("platforms_eyebrow", f"{home}#platforms"), ("files_eyebrow", f"{home}#files"),
                                ("use_eyebrow", f"{home}#use"), ("nav_status", f"{home}status/")],
-                        cta=("nav_try", f"{home}explore/"), github=GITHUB,
+                        cta=("nav_try", f"{home}explore/"), github=GITHUB, latest=VERSIONS,
                         current={"explore": "nav_try", "status": "nav_status"}.get(page))
 
 
@@ -374,8 +375,10 @@ def page_html(template: str, language: str, catalog: dict, path: str, page: str,
 
 
 def main() -> None:
+    global VERSIONS
     if len(sys.argv) not in (2, 3):
         sys.exit(__doc__)
+    VERSIONS = boreale.latest_versions()
     out = Path(sys.argv[1])
     data = Path(sys.argv[2]) if len(sys.argv) == 3 else None
     if out.exists():

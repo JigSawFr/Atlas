@@ -556,6 +556,22 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class MenuVersions(unittest.TestCase):
+    def test_header_shows_the_projects_latest_releases(self):
+        import build_site  # puts library/boreale-site on the path
+        catalog = build_site.boreale.catalogs(build_site.SITE / "i18n")["en-US"]
+        saved = build_site.VERSIONS
+        try:
+            build_site.VERSIONS = {"aurore": "1.3.1", "playguard": "1.3.0"}
+            page = build_site.header("en-US", catalog, "../", "explore/", "explore")
+            self.assertIn('<span class="sites-version">1.3.1</span>', page)
+            self.assertIn('<span class="sites-version">1.3.0</span>', page)
+            build_site.VERSIONS = {}  # offline or unreadable: no versions, no error
+            self.assertNotIn("sites-version", build_site.header("en-US", catalog, "../", "explore/", "explore"))
+        finally:
+            build_site.VERSIONS = saved
+
+
 class Size(unittest.TestCase):
     """The site's size against what GitHub Pages takes (1 GB)."""
 
