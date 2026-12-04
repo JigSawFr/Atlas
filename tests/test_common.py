@@ -29,6 +29,21 @@ class Common(unittest.TestCase):
     def payload(self, n):
         return {"schema": common.SCHEMA, "games": {str(900000 + i): [1, 0, 0] for i in range(n)}}
 
+    def test_write_leaves_no_temporary_file(self):
+        path = os.path.join(self.tmp.name, "a.json")
+        common.write(path, self.payload(3))
+        self.assertEqual(common.count_in(path), 3)
+        self.assertEqual(os.listdir(self.tmp.name).count("a.json.tmp"), 0)
+
+    def test_write_cut_short_keeps_the_last_file(self):
+        path = os.path.join(self.tmp.name, "a.json")
+        common.write(path, self.payload(3))
+        with mock.patch.object(common.json, "dump", side_effect=OSError("disk full")):
+            with self.assertRaises(OSError):
+                common.write(path, self.payload(9))
+        self.assertEqual(common.count_in(path), 3)
+        self.assertFalse(os.path.exists(path + ".tmp"))
+
     def test_publish_in_a_folder(self):
         report = []
         self.assertTrue(common.publish(self.out, "steam/upcoming.json", self.payload(80), None, report))
