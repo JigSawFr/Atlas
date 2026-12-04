@@ -188,6 +188,7 @@ td.num, th.num { text-align: right; white-space: nowrap; }
 .files td:nth-child(2) { color: var(--mist); min-width: 16ch; }
 .files time, .files td:nth-child(3) { white-space: nowrap; }
 time.late { color: #ffb347; }
+.age { margin-left: 8px; font-size: 0.8125rem; color: var(--dusk); white-space: nowrap; }
 .late-tag { margin-left: 6px; font-family: var(--mono); font-size: 0.75rem; color: var(--abyss); background: #ffb347; border-radius: 99px; padding: 1px 8px; }
 
 /* The data's status (status/): each source's and platform's state. */
