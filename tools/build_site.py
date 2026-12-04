@@ -242,7 +242,7 @@ def status_body(language: str, catalog: dict, root: str, report: dict, index: di
                     f'<td class="num">{number(s.get("records") or 0, language)}</td>'
                     f'<td class="num">{size(s.get("bytes") or 0, language)}</td>'
                     f'<td>{when(s.get("generated") or "", days, catalog, language)}</td></tr>')
-    out += [f'  <section id="sources" class="section">', '    <div class="section-head">',
+    out += ['  <section id="sources" class="section">', '    <div class="section-head">',
             f'      <h2>{catalog["status_sources_title"]}</h2>', f'      <p>{catalog["status_sources_lede"]}</p>', '    </div>',
             f'    <div class="table" tabindex="0" role="region" aria-label="{catalog["status_sources_title"]}">',
             '      <table class="status">',
