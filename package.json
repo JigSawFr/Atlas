@@ -1,0 +1,18 @@
+{
+  "name": "atlas-site-tests",
+  "private": true,
+  "description": "Checks of the site's JavaScript (site/assets); the site itself has no build step and nothing to install.",
+  "scripts": {
+    "check": "node --check site/assets/explore.js && node --check site/assets/site.js && node --check site/assets/sw.js",
+    "lint": "eslint site/assets tests/js eslint.config.mjs",
+    "test": "node --test \"tests/js/*.test.mjs\"",
+    "smoke": "node tests/js/smoke.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "eslint": "9.39.5",
+    "globals": "17.15.0",
+    "jsdom": "31.0.1",
+    "playwright": "1.63.0"
+  }
+}

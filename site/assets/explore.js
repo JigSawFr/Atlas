@@ -1008,7 +1008,7 @@
     // A date before the platform existed is the game's: left off the tile and out of the order and the "first".
     const when = dayOn;
     const ordered = [...es].sort((x, y) => (when(x) || 99999999) - (when(y) || 99999999) || ((y.popular || [0])[0] - (x.popular || [0])[0]));
-    const ps4 = ordered.find((e) => e.p === "ps4"), ps5 = ordered.find((e) => e.p === "ps5");
+    const ps5 = ordered.find((e) => e.p === "ps5");
     const joined = joinedPlay(es);
     const sorted = ordered.filter((e) => e !== joined);
     const days = sorted.map(when).filter(Boolean);
@@ -2005,7 +2005,7 @@
 
   // Play: a duel between two games of the best known (the ranking it builds is kept in this browser only) and a quiz of
   // the day (one game a day, found from its clues; the same for everyone, drawn from the date).
-  const DUEL = "atlas-duel", QUIZ = "atlas-quiz", CLUES = 5;
+  const DUEL = "atlas-duel", QUIZ = "atlas-quiz";
   const readJSON = (key, fallback) => { try { const v = JSON.parse(localStorage.getItem(key) || ""); return v && typeof v === "object" ? v : fallback; } catch (e) { return fallback; } };
   const keepJSON = (key, v) => { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { /* not kept */ } };
   const today = () => new Date().toISOString().slice(0, 10);
@@ -2172,6 +2172,19 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  // A shared list in the address (`?share=`): [key, name] pairs as JSON, in base64 the address allows (- and _ for + and /,
+  // no padding). Read back, what is not a game of a platform the data has is left out (60 at most); a code that is no list
+  // gives none.
+  function encodeShare(list) {
+    return btoa(unescape(encodeURIComponent(JSON.stringify(list.map((f) => [f.k, f.name || ""]))))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function decodeShare(code) {
+    try {
+      const json = decodeURIComponent(escape(atob(code.replace(/-/g, "+").replace(/_/g, "/"))));
+      return JSON.parse(json).filter((g) => Array.isArray(g) && typeof g[0] === "string" && /^(u|[a-z0-9-]+)\/[^/\s]+$/.test(g[0]) && (g[0].startsWith("u/") || PLATFORMS.includes(g[0].split("/")[0])))
+        .slice(0, 60).map(([k, name]) => ({ k, name: typeof name === "string" ? name.slice(0, 120) : "" }));
+    } catch (e) { return []; /* not a list */ }
+  }
   async function favoritesView(query) {
     leaveBrowse();
     sheet.hidden = true;
@@ -2180,12 +2193,7 @@
     // A list opened from a shared address: its games, to look at and to add to one's own favourites.
     const shared = query && query.get("share");
     if (shared) {
-      let games = [];
-      try {
-        const json = decodeURIComponent(escape(atob(shared.replace(/-/g, "+").replace(/_/g, "/"))));
-        games = JSON.parse(json).filter((g) => Array.isArray(g) && typeof g[0] === "string" && /^(u|[a-z0-9-]+)\/[^/\s]+$/.test(g[0]) && (g[0].startsWith("u/") || PLATFORMS.includes(g[0].split("/")[0])))
-          .slice(0, 60).map(([k, name]) => ({ k, name: typeof name === "string" ? name.slice(0, 120) : "" }));
-      } catch (e) { /* not a list */ }
+      const games = decodeShare(shared);
       const add = el("button", { type: "button", class: "compare", text: t("x_fav_shared_add") });
       add.addEventListener("click", () => {
         const have = new Set(favs().map((f) => f.k));
@@ -2273,7 +2281,7 @@
     const shareBtn = el("button", { type: "button", class: "compare", text: t("x_fav_share") });
     shareBtn.addEventListener("click", async () => {
       // The list in the address (names and keys, 60 at most), read by whoever opens it: nothing is sent anywhere.
-      const code = btoa(unescape(encodeURIComponent(JSON.stringify(list.map((f) => [f.k, f.name || ""]))))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      const code = encodeShare(list);
       const link = `${location.origin}${location.pathname}#${route().platform}/favorites?share=${code}`;
       try {
         if (navigator.share) await navigator.share({ title: t("x_favorites"), url: link });
@@ -3163,6 +3171,8 @@
     if ((e.key === "k" || e.key === "K") && (e.ctrlKey || e.metaKey) && !e.altKey) { e.preventDefault(); openPalette(); }
   });
 
+  // The tests (tests/js) read the pure helpers through this, when they ask for it before the script runs.
+  if (window.__ATLAS_TEST__) window.__ATLAS_TEST__.api = { favs, listNames, sorted, encodeShare, decodeShare, within, near, fold, shard, realDay };
   window.addEventListener("hashchange", show);
   countFavs();
   show();

@@ -34,6 +34,44 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python3 -m unittest discover -s tests -v
 
+  # The explorer's script (site/assets): its syntax, ESLint, and Node tests of its pure parts (the favourites read from
+  # the browser, the shared list in the address, the sort, the search) in jsdom. No build step: only these checks install.
+  javascript:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: node --version && npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run check
+      - run: npm run lint
+      - run: npm test
+
+  # The explorer in a real browser on the site built from the data branch: its views open without a script error or a
+  # missing file, and a favourite is kept, shared and read back. (The layout of the pages is site.yml's.)
+  smoke:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: The site built from the data branch
+        run: |
+          git clone --quiet --depth 1 --branch data "https://github.com/${GITHUB_REPOSITORY}.git" "$RUNNER_TEMP/data"
+          tools/side-branches.sh "$RUNNER_TEMP/data"
+          python3 tools/build_site.py build "$RUNNER_TEMP/data"
+      - run: npx playwright install --with-deps chromium
+      - name: The explorer opened
+        run: |
+          python3 -m http.server -d build 8000 &
+          server=$!
+          sleep 2
+          status=0
+          SITE=http://localhost:8000 npm run smoke || status=$?
+          kill "$server"
+          exit "$status"
+
   # The workflows themselves: a mistake there (a context where it is not
   # allowed, a bad expression) stops every scheduled run (as #11 did).
   workflows:
