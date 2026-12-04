@@ -1,6 +1,7 @@
 {
   "name": "atlas-site-tests",
   "private": true,
+  "license": "AGPL-3.0-only",
   "description": "Checks of the site's JavaScript (site/assets); the site itself has no build step and nothing to install.",
   "scripts": {
     "check": "node --check site/assets/explore.js && node --check site/assets/site.js && node --check site/assets/sw.js",

@@ -615,3 +615,15 @@ address, the sort and the search: `tests/js/`) and, with the site built and
 served (`python3 tools/build_site.py build <data>`, `python3 -m http.server -d
 build 8000`), `SITE=http://localhost:8000 npm run smoke` (a browser, after
 `npx playwright install chromium`).
+
+## Licence
+
+Atlas's code (`tools/`, `site/`, `tests/`, the workflows) is under the
+[GNU Affero General Public License v3.0](LICENSE) (`AGPL-3.0-only`),
+© 2026 JigSawFr. The licence covers the code, not the data: the files Atlas
+collects and publishes come from Steam, IGDB, SteamSpy, Wikidata and the other
+[sources](#the-sources) above and stay under each source's own terms, which
+`index.json` and each file's `license` and `attribution` say. The site's
+shared pages (`library/boreale-site`) are a separate project with its own
+licence, and the explorer's icons are [Lucide](https://lucide.dev)'s (ISC,
+`site/icons/LICENSE`).
