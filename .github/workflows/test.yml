@@ -14,13 +14,24 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # The oldest Python the guide announces and the newest one in use: the
+  # site's build (library/boreale-site) writes f-strings that older versions
+  # refuse, which is why the floor is 3.12.
   test:
+    name: test (python ${{ matrix.python }})
     runs-on: ubuntu-26.04
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: true   # library/boreale-site: the site's build, which the tests run
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: ${{ matrix.python }}
       - run: python3 -m unittest discover -s tests -v
 
   # The explorer's script (site/assets): its syntax, ESLint, and Node tests of its pure parts (the favourites read from
@@ -80,7 +91,9 @@ jobs:
           "$RUNNER_TEMP/actionlint" -color
 
   # The schemas against the files the data branch has now: a schema that
-  # would turn away today's files is seen here, not at the next run.
+  # would turn away today's files is seen here, not at the next run. Also
+  # that the three branches are of one run: a publication half done (one
+  # branch pushed, not the others) disagrees with index.json.
   schemas:
     runs-on: ubuntu-26.04
     timeout-minutes: 10

@@ -199,6 +199,16 @@ def collect_steam_store(what, out_dir, previous_dir, fresh, today, report):
         previous_dir, report)
 
 
+def keep_answers(answers, last, apps):
+    """`answers` completed, in place, with the last run's for the games not asked again this run (read_steam asks a
+    slice a week): without them the file held only the slice, fell under the guard's 70 % and was never published
+    again (the last run's kept from 2026-11-09 on)."""
+    wanted = {str(app) for app in apps.values()}
+    for app, figures in (last if isinstance(last, dict) else {}).items():
+        if app in wanted and app not in answers and isinstance(figures, dict):
+            answers[app] = figures
+
+
 def collect_steamspy(what, out_dir, previous_dir, fresh, today, report):
     rows = common.bindings(common.source(f"{common.SOURCES}/wikidata/switch-steam.json", *fresh).get("rows") or [])
     apps = features.steam_ids(rows, build.base_id)
@@ -212,6 +222,8 @@ def collect_steamspy(what, out_dir, previous_dir, fresh, today, report):
             answers[app] = {k: body[k] for k in ("positive", "negative", "owners", "ccu") if k in body}
         return body
     features.read_steam(apps, {t: g["steam"] for t, g in before.items() if "steam" in g}, fetch, turn=today.toordinal() // 7)
+    last = (common.source(f"{common.SOURCES}/steamspy/apps.json", previous_dir) or {}).get("games") if previous_dir else {}
+    keep_answers(answers, last, apps)
     common.publish_source(out_dir, f"{common.SOURCES}/steamspy/apps.json", payload(
         "steamspy", today, "SteamSpy (steamspy.com)", "SteamSpy's terms of use", games=answers),
         previous_dir, report)

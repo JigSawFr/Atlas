@@ -65,6 +65,28 @@ class Schemas(unittest.TestCase):
             self.assertTrue(os.path.exists(os.path.join(d, "schemas/links.schema.json")))
             self.assertFalse(os.path.exists(os.path.join(d, "schemas/platforms/switch/prices")))
 
+    def test_half_published(self):
+        """A branch pushed and not the others: index.json and a file disagree."""
+        with tempfile.TemporaryDirectory() as d:
+            put(d, "platforms/switch/popular.json", {"schema": 1, "generated": "2026-12-04", "games": {}})
+            put(d, "links.json", {"schema": 1, "generated": "2026-12-04", "games": {}})
+            put(d, "sources/titledb/US.json", {"schema": 1, "generated": "2026-12-04", "source": "t", "license": "x"})
+            self.assertEqual(schemas.published(d), {})   # no index.json: nothing to compare
+            with open(os.path.join(d, "index.json"), "w", encoding="utf-8") as f:
+                json.dump(index.index(d), f)
+            self.assertEqual(schemas.published(d), {})   # the three branches of one run
+            put(d, "links.json", {"schema": 1, "generated": "2026-12-03", "games": {}})   # data-stores: last run's
+            put(d, "sources/titledb/US.json", {"schema": 1, "generated": "2026-12-04", "source": "t", "license": "y"})
+            os.remove(os.path.join(d, "platforms/switch/popular.json"))   # data: gone
+            half = schemas.published(d)
+            self.assertEqual(sorted(half), ["data", "data-stores", "sources"])
+            self.assertIn("generated 2026-12-03, the index says 2026-12-04", half["data-stores"][0])
+            self.assertIn("not the index's", half["sources"][0])
+            self.assertIn("missing", half["data"][0])
+            # A newer schema of index.json counts as absent, as everywhere.
+            put(d, "index.json", {"schema": 99, "files": {"x.json": {}}})
+            self.assertEqual(schemas.published(d), {})
+
 
 class Report(unittest.TestCase):
     def test_report(self):

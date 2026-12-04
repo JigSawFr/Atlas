@@ -185,6 +185,17 @@ class SameFiles(unittest.TestCase):
         self.assertEqual(build.steam_figures(lambda n: src.get(n, {}), apps, before), asked)
 
 
+class SteamSpyKept(unittest.TestCase):
+    def test_games_not_asked_again_keep_the_last_run(self):
+        apps = {A: 900010, B: 900020}
+        answers = {"900010": {"positive": 9}}
+        last = {"900010": {"positive": 1}, "900020": {"positive": 2}, "900099": {"positive": 3}, "bad": 4}
+        collect.keep_answers(answers, last, apps)
+        self.assertEqual(answers, {"900010": {"positive": 9}, "900020": {"positive": 2}})     # asked wins; gone games dropped
+        collect.keep_answers(answers, None, apps)                                              # no last run
+        self.assertEqual(len(answers), 2)
+
+
 class SteamAchievements(unittest.TestCase):
     def test_figures(self):
         body = {"achievementpercentages": {"achievements": [{"name": "A", "percent": "74.0"}, {"name": "B", "percent": "4.9"},
