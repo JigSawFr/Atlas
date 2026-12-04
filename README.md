@@ -606,3 +606,12 @@ service, the guard and publishing a file (a platform's or a source's, cut in
 parts when too large), reading the sources.
 
 Python 3.10 or later, no package to install.
+
+The explorer's script (`site/assets/`) has its own checks, which are the only
+thing that installs packages (`package.json`; the site itself has no build
+step): `npm ci`, then `npm run check` (syntax), `npm run lint` (ESLint),
+`npm test` (Node tests in jsdom of the favourites, the shared list in the
+address, the sort and the search: `tests/js/`) and, with the site built and
+served (`python3 tools/build_site.py build <data>`, `python3 -m http.server -d
+build 8000`), `SITE=http://localhost:8000 npm run smoke` (a browser, after
+`npx playwright install chromium`).
