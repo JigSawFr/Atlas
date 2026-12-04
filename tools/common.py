@@ -32,10 +32,6 @@ REPORT_SCHEMA = 2
 # The sources' files' schema: a new field keeps it, a field changing
 # meaning moves it up; one of another schema is read as no file.
 SOURCE_SCHEMA = 1
-# report.json's own (tools/report.py): 2 since 2026-10-30, when `priced` and
-# `countries` went (a required field gone moves it up). Its one reader is
-# the website's status page (tools/build_site.py), which reads no other.
-REPORT_SCHEMA = 2
 SOURCES = "sources"    # each source's answers, as collected (tools/collect.py)
 SHARD_BYTES = 15_000_000   # a source file larger than this is cut in parts (jsDelivr serves 20 MB at most)
 
@@ -170,9 +166,21 @@ def scale(value, most):
 
 
 def write(path, payload):
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
-        f.write("\n")
+    """`payload` as `path`, all or nothing: written beside it, then moved over
+    it, so a run cut short (a killed job, a full disk) never leaves a half
+    file where the last run's good one was."""
+    tmp = f"{path}.tmp"
+    try:
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
+            f.write("\n")
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
+        raise
     print(f"{path}: {len(payload['games'])} games", file=sys.stderr)
 
 
