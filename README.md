@@ -605,4 +605,4 @@ python3 -m unittest discover -s tests
 service, the guard and publishing a file (a platform's or a source's, cut in
 parts when too large), reading the sources.
 
-Python 3.10 or later, no package to install.
+Python 3.12 or later, no package to install.
