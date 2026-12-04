@@ -12,7 +12,6 @@ import re
 import time
 import urllib.parse
 
-import common
 
 LANGS = ("en", "fr")
 WEEKLY = 2500          # games asked in a run, at most

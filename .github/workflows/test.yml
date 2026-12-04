@@ -23,6 +23,20 @@ jobs:
           submodules: true   # library/boreale-site: the site's build, which the tests run
       - run: python3 -m unittest discover -s tests -v
 
+  # Mistakes only (rules F and E9 in ruff.toml): an unused import, an undefined
+  # name, a syntax error. No style rules.
+  lint:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: ruff
+        env:
+          RUFF_VERSION: 0.16.9
+        run: |
+          python3 -m pip install --quiet "ruff==${RUFF_VERSION}"
+          ruff check --output-format github .
+
   # The workflows themselves: a mistake there (a context where it is not
   # allowed, a bad expression) stops every scheduled run (as #11 did).
   workflows:
