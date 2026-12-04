@@ -345,6 +345,14 @@
   // with its name and figures. It turns by itself every few seconds (not with reduced motion; not while the pointer
   // or the keyboard is on it) and its picture, blurred, tints the page behind it (`--amb` on the page).
   const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // The width to ask the big picture at: the stage's width in device pixels, by steps of 320 (so a few sizes are cached),
+  // from 640 to 1920 (Steam's library art is 1920 wide, no more).
+  const heroWidth = () => {
+    const css = Math.min(window.innerWidth || 1280, 1280) * Math.min(window.devicePixelRatio || 1, 2);
+    return Math.min(1920, Math.max(640, Math.ceil(css / 320) * 320));
+  };
+  // A picture that came back narrower than 70 % of what was asked is a small one (a store header, a cover): not stretched.
+  const isSmall = (got, asked) => got > 0 && got < asked * 0.7;
   function hero(platform, root, rows, kicker) {
     const items = rows.slice(0, 5);
     if (!items.length) return null;
@@ -355,13 +363,19 @@
     const slides = items.map((row, i) => {
       const [id, name, s, tr, , pic] = row, p = row.p || platform;     // on the first page of all the platforms a row has its own
       const [wide, plain] = art(p, id, pic);
-      const fit = (o) => proxied(o, 1280, 480) + (pic && pic[0] === "i" ? "&a=top" : "");
       const figure = el("figure", { class: "stage-art" });
       const draw = () => figure.replaceChildren(drawnCover({ id, name }, "tile"));
       if (wide || plain) {
+        // Asked at the width the stage is drawn at (not a fixed 1280) and never enlarged (`we`): a picture smaller than that
+        // comes back as it is, then the page shows it small and sharp over a blurred copy instead of stretching it.
+        const want = heroWidth();
+        const fit = (o) => proxied(o, want, 0, true);
         const img = el("img", { src: fit(wide || plain), alt: "", decoding: "async", referrerpolicy: "no-referrer", width: "1280", height: "480", loading: i ? "lazy" : "eager" });
-        let tried = !wide;
-        img.addEventListener("error", () => { if (!tried && plain) { tried = true; img.src = fit(plain); } else draw(); });
+        const backdrop = (o) => figure.style.setProperty("--bg", `url("${proxied(o, 160, 75)}")`);
+        let tried = !wide, shown = wide || plain;
+        backdrop(shown);
+        img.addEventListener("load", () => figure.classList.toggle("small", isSmall(img.naturalWidth, want)));
+        img.addEventListener("error", () => { if (!tried && plain) { tried = true; shown = plain; backdrop(plain); img.src = fit(plain); } else draw(); });
         figure.append(img);
       } else draw();
       return el("a", { class: "stage-slide", href: `#${p}/game/${encodeURIComponent(id)}` }, figure,
@@ -696,8 +710,9 @@
     gog: (id, name, shot) => `https://images.gog-statics.com/${name}${shot ? ".jpg" : ""}`,
     xbox: (id, name) => `https://store-images.s-microsoft.com/image/${name}`,
   };
-  const proxied = (origin, width, height) =>
-    `${PROXY}?url=${encodeURIComponent(origin)}&w=${width}${height ? `&h=${height}&fit=cover` : ""}&output=webp&q=75`;
+  // `keep`: never enlarged (wsrv.nl's `we`), a picture smaller than the width comes back at its own.
+  const proxied = (origin, width, height, keep) =>
+    `${PROXY}?url=${encodeURIComponent(origin)}&w=${width}${height ? `&h=${height}&fit=cover` : ""}${keep ? "&we" : ""}&output=webp&q=75`;
 
   // Which pictures a sheet draws: the first store that has each kind (landscape, vertical, screenshots).
   function pictures(es) {
