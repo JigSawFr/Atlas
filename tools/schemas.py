@@ -25,6 +25,7 @@ import subprocess
 import sys
 
 import common
+import index
 
 DATE = {"type": "string", "pattern": r"^\d{4}-\d{2}-\d{2}$"}
 DAY = {"type": "integer", "minimum": 0, "maximum": 99991231}
@@ -259,6 +260,39 @@ def check(directory, strict=True):
     return wrong
 
 
+def published(directory):
+    """{branch: [messages]} of a publication left half done. index.json (the
+    last branch pushed, `data`) says each file's `generated` and hash as they
+    were when the run published; a file, on `data`, `sources` or `data-stores`,
+    that is missing or says otherwise is from another run than the index's:
+    one branch was pushed and not the others. No index.json: nothing to say."""
+    try:
+        with open(os.path.join(directory, "index.json"), encoding="utf-8") as f:
+            body = json.load(f)
+    except (OSError, ValueError):
+        return {}
+    files = body.get("files") if isinstance(body, dict) and body.get("schema") == common.SCHEMA else None
+    if not isinstance(files, dict):
+        return {}
+    wrong = {}
+    for path, said in sorted(files.items()):
+        if not isinstance(said, dict):
+            continue
+        try:
+            now = index.entry(os.path.join(directory, path))
+        except OSError:
+            found = "missing"
+        else:
+            found = None
+            if now["generated"] != said.get("generated"):
+                found = f"generated {now['generated'] or '-'}, the index says {said.get('generated') or '-'}"
+            elif now["sha256"] != said.get("sha256"):
+                found = "content is not the index's"
+        if found:
+            wrong.setdefault(common.side_branch(path) or "data", []).append(f"{path}: {found}")
+    return wrong
+
+
 def write(directory):
     """schemas/ written again: a schema at each data file's path, and only
     there (a file gone takes its schema with it)."""
@@ -294,7 +328,11 @@ def main():
     for path, found in wrong.items():
         print(f"::error::{path}: " + "; ".join(found[:5]), file=sys.stderr)
     if what == "check":
-        sys.exit(1 if wrong else 0)
+        half = published(directory)
+        for branch, found in half.items():
+            print(f"::error::{branch}: {len(found)} files of another run than index.json's, a publication half done "
+                  f"({'; '.join(found[:3])})", file=sys.stderr)
+        sys.exit(1 if wrong or half else 0)
     for path in wrong:
         put_back(directory, path)
         if os.environ.get("ALERTS"):
