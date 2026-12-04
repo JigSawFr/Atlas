@@ -205,10 +205,13 @@ def state(made: str, report: str, days: int, empty: bool, catalog: dict) -> str:
 
 
 def when(made: str, days: int, catalog: dict, language: str) -> str:
-    """A day, marked late by site.js when older than `days` today."""
+    """A day, marked late by site.js when older than `days` today, and
+    followed by its age today (data-ago: Intl.RelativeTimeFormat, in the
+    page's language)."""
     if not made:
         return "—"
-    return f'<time datetime="{made}" data-age="{days}" data-late="{catalog["files_late"]}">{day(made, language)}</time>'
+    return (f'<time datetime="{made}" data-age="{days}" data-ago data-late="{catalog["files_late"]}">'
+            f'{day(made, language)}</time>')
 
 
 def status_body(language: str, catalog: dict, root: str, report: dict, index: dict) -> str:
@@ -254,7 +257,7 @@ def status_body(language: str, catalog: dict, root: str, report: dict, index: di
         rows = []
         for pid in ids:
             p = reported[pid]
-            days = 2 if DAILY.search(f"platforms/{pid}/popular.json") else 9
+            days = 9  # a platform's file is made by the weekly build (popular.json, the daily one, is another file)
             rows.append(f'          <tr><th scope="row">{html.escape(names.get(pid, pid))}</th>'
                         f'<td>{state(p.get("generated") or "", made, days, not p.get("games"), catalog)}</td>'
                         f'<td class="num">{number(p.get("games") or 0, language)}</td>'

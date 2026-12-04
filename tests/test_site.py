@@ -511,7 +511,7 @@ class Build(unittest.TestCase):
                 "wikidata": {"files": 30, "records": 900, "bytes": 5000, "generated": "2026-10-28"},
                 "steamspy": {"files": 1, "records": 500, "bytes": 3000, "generated": "2026-10-28"},
                 "igdb": {"files": 0, "records": 0, "bytes": 0, "generated": ""}},
-                "platforms": {"switch": {"games": 2, "linked": 0.5, "reviewed": 0.5, "generated": "2026-11-02"},
+                "platforms": {"switch": {"games": 2, "linked": 0.5, "reviewed": 0.5, "generated": "2026-10-28"},
                               "nes": {"games": 7, "linked": 0.25, "reviewed": 0, "generated": "2026-11-02"}}})
             out = os.path.join(tmp, "site")
             subprocess.run([sys.executable, os.path.join(ROOT, "tools/build_site.py"), out, data], check=True,
@@ -526,6 +526,9 @@ class Build(unittest.TestCase):
             self.assertIn('class="state ok"', row("steamspy"))        # weekly, 5 days is in time
             self.assertIn('class="state missing"', row("igdb"))
             self.assertIn("weekly build", page)
+            # A platform's file is weekly: 5 days behind the report is in time, even for switch (its popular.json is daily).
+            self.assertIn('class="state ok"', page.split("Nintendo Switch</th>", 1)[1].split("</tr>", 1)[0])
+            self.assertIn("data-ago", row("wikipedia"))
             self.assertIn("<td class=\"num\">50%</td>", page)
             self.assertIn("The old machines (1)", page)
             self.assertNotIn("With prices", page)

@@ -13,12 +13,24 @@
   const today = Date.now();
   for (const t of document.querySelectorAll("time[data-age]")) {
     const made = Date.parse(t.getAttribute("datetime") + "T00:00:00Z");
-    if (!Number.isNaN(made) && (today - made) / 86400000 > Number(t.dataset.age)) {
+    if (Number.isNaN(made)) continue;
+    const days = Math.floor((today - made) / 86400000);
+    let after = t;
+    if (t.hasAttribute("data-ago") && days >= 0 && window.Intl && Intl.RelativeTimeFormat) {
+      try {   // "3 days ago", in the page's language
+        const ago = document.createElement("span");
+        ago.className = "age";
+        ago.textContent = new Intl.RelativeTimeFormat(document.documentElement.lang || "en", { numeric: "auto" }).format(-days, "day");
+        t.after(ago);
+        after = ago;
+      } catch (e) { /* a language the browser lacks: the date alone */ }
+    }
+    if ((today - made) / 86400000 > Number(t.dataset.age)) {
       t.classList.add("late");
       const tag = document.createElement("span");
       tag.className = "late-tag";
       tag.textContent = t.dataset.late;
-      t.after(tag);
+      after.after(tag);
     }
   }
 })();
