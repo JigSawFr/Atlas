@@ -4,17 +4,17 @@ What Atlas publishes, where to read it and how it is shaped. The [README](../REA
 
 ## Where the files are
 
-They live on the [`data`](https://github.com/JigSawFr/Atlas/tree/data) branch, made again every Monday by
+They live on the [`data`](https://github.com/boreale-labs/Atlas/tree/data) branch, made again every Monday by
 [`build.yml`](../.github/workflows/build.yml) (and on demand), and are served by
-jsDelivr: read them at `https://cdn.jsdelivr.net/gh/JigSawFr/Atlas@data/<file>`
+jsDelivr: read them at `https://cdn.jsdelivr.net/gh/boreale-labs/Atlas@data/<file>`
 rather than from GitHub (a CDN, cached, with no limit on the requests of one
 address). jsDelivr serves no branch over 50 MB (over it, it answers 403 for
 any file not in its cache yet), so the branch holds the platforms' files, the
 registry, the index and the schemas, and nothing else. The heaviest files are
 on branches beside it ([`tools/branches.conf`](../tools/branches.conf)): the PC
 stores' (`platforms/steam/`, `platforms/gog/`) and `links.json` on
-[`data-stores`](https://github.com/JigSawFr/Atlas/tree/data-stores), read at
-`https://cdn.jsdelivr.net/gh/JigSawFr/Atlas@data-stores/<file>` since
+[`data-stores`](https://github.com/boreale-labs/Atlas/tree/data-stores), read at
+`https://cdn.jsdelivr.net/gh/boreale-labs/Atlas@data-stores/<file>` since
 2026-11-13 (their addresses on `@data` stopped then), and what the sources
 answered on a branch of its own (see [The sources](sources.md)). `index.json`
 lists every file, whatever its branch. Each platform has a folder of its own in `platforms/`, by its id
@@ -22,26 +22,26 @@ lists every file, whatever its branch. Each platform has a folder of its own in 
 
 | File | Address |
 |---|---|
-| `platforms/switch/popular.json` | `https://cdn.jsdelivr.net/gh/JigSawFr/Atlas@data/platforms/switch/popular.json` |
-| `platforms/switch/upcoming.json` | `https://cdn.jsdelivr.net/gh/JigSawFr/Atlas@data/platforms/switch/upcoming.json` |
-| `platforms/switch/games.json` | `https://cdn.jsdelivr.net/gh/JigSawFr/Atlas@data/platforms/switch/games.json` |
-| `platforms/switch/similar.json` | `https://cdn.jsdelivr.net/gh/JigSawFr/Atlas@data/platforms/switch/similar.json` |
-| `platforms/switch/names.json` | `https://cdn.jsdelivr.net/gh/JigSawFr/Atlas@data/platforms/switch/names.json` |
-| `platforms/switch/editions.json` | `https://cdn.jsdelivr.net/gh/JigSawFr/Atlas@data/platforms/switch/editions.json` |
-| `platforms/switch/reach.json` (and `platforms/steam/reach.json`, on `@data-stores`) | `https://cdn.jsdelivr.net/gh/JigSawFr/Atlas@data/platforms/switch/reach.json` |
-| `platforms/switch/also.json` | `https://cdn.jsdelivr.net/gh/JigSawFr/Atlas@data/platforms/switch/also.json` |
-| `platforms/steam/popular.json` | `https://cdn.jsdelivr.net/gh/JigSawFr/Atlas@data-stores/platforms/steam/popular.json` |
-| `platforms/steam/games.json` | `https://cdn.jsdelivr.net/gh/JigSawFr/Atlas@data-stores/platforms/steam/games.json` |
-| `platforms/steam/upcoming.json` | `https://cdn.jsdelivr.net/gh/JigSawFr/Atlas@data-stores/platforms/steam/upcoming.json` |
-| `platforms/steam/similar.json` | `https://cdn.jsdelivr.net/gh/JigSawFr/Atlas@data-stores/platforms/steam/similar.json` |
-| `platforms/gog/popular.json`, `platforms/gog/games.json`, `platforms/gog/upcoming.json`, `platforms/gog/similar.json` | `https://cdn.jsdelivr.net/gh/JigSawFr/Atlas@data-stores/platforms/gog/popular.json`… |
-| `platforms/xbox/popular.json`, `platforms/xbox/games.json`, `platforms/xbox/gamepass.json`, `platforms/xbox/upcoming.json`, `platforms/xbox/similar.json` | `https://cdn.jsdelivr.net/gh/JigSawFr/Atlas@data/platforms/xbox/popular.json`… |
-| `platforms/3ds/games.json`, `popular.json`, `similar.json` | `https://cdn.jsdelivr.net/gh/JigSawFr/Atlas@data/platforms/3ds/games.json`… |
-| `platforms/ps4/games.json`, `popular.json`, `similar.json`, `upcoming.json` (and `platforms/ps5/`) | `https://cdn.jsdelivr.net/gh/JigSawFr/Atlas@data/platforms/ps4/games.json`… |
-| `platforms/<machine>/popular.json`, `games.json`, `similar.json` (the old machines: `nes`, `snes`, `gba`, `ps2`…) | `https://cdn.jsdelivr.net/gh/JigSawFr/Atlas@data/platforms/nes/popular.json`… |
-| `platforms.json` | `https://cdn.jsdelivr.net/gh/JigSawFr/Atlas@data/platforms.json` |
-| `links.json` | `https://cdn.jsdelivr.net/gh/JigSawFr/Atlas@data-stores/links.json` |
-| `index.json` | `https://cdn.jsdelivr.net/gh/JigSawFr/Atlas@data/index.json` |
+| `platforms/switch/popular.json` | `https://cdn.jsdelivr.net/gh/boreale-labs/Atlas@data/platforms/switch/popular.json` |
+| `platforms/switch/upcoming.json` | `https://cdn.jsdelivr.net/gh/boreale-labs/Atlas@data/platforms/switch/upcoming.json` |
+| `platforms/switch/games.json` | `https://cdn.jsdelivr.net/gh/boreale-labs/Atlas@data/platforms/switch/games.json` |
+| `platforms/switch/similar.json` | `https://cdn.jsdelivr.net/gh/boreale-labs/Atlas@data/platforms/switch/similar.json` |
+| `platforms/switch/names.json` | `https://cdn.jsdelivr.net/gh/boreale-labs/Atlas@data/platforms/switch/names.json` |
+| `platforms/switch/editions.json` | `https://cdn.jsdelivr.net/gh/boreale-labs/Atlas@data/platforms/switch/editions.json` |
+| `platforms/switch/reach.json` (and `platforms/steam/reach.json`, on `@data-stores`) | `https://cdn.jsdelivr.net/gh/boreale-labs/Atlas@data/platforms/switch/reach.json` |
+| `platforms/switch/also.json` | `https://cdn.jsdelivr.net/gh/boreale-labs/Atlas@data/platforms/switch/also.json` |
+| `platforms/steam/popular.json` | `https://cdn.jsdelivr.net/gh/boreale-labs/Atlas@data-stores/platforms/steam/popular.json` |
+| `platforms/steam/games.json` | `https://cdn.jsdelivr.net/gh/boreale-labs/Atlas@data-stores/platforms/steam/games.json` |
+| `platforms/steam/upcoming.json` | `https://cdn.jsdelivr.net/gh/boreale-labs/Atlas@data-stores/platforms/steam/upcoming.json` |
+| `platforms/steam/similar.json` | `https://cdn.jsdelivr.net/gh/boreale-labs/Atlas@data-stores/platforms/steam/similar.json` |
+| `platforms/gog/popular.json`, `platforms/gog/games.json`, `platforms/gog/upcoming.json`, `platforms/gog/similar.json` | `https://cdn.jsdelivr.net/gh/boreale-labs/Atlas@data-stores/platforms/gog/popular.json`… |
+| `platforms/xbox/popular.json`, `platforms/xbox/games.json`, `platforms/xbox/gamepass.json`, `platforms/xbox/upcoming.json`, `platforms/xbox/similar.json` | `https://cdn.jsdelivr.net/gh/boreale-labs/Atlas@data/platforms/xbox/popular.json`… |
+| `platforms/3ds/games.json`, `popular.json`, `similar.json` | `https://cdn.jsdelivr.net/gh/boreale-labs/Atlas@data/platforms/3ds/games.json`… |
+| `platforms/ps4/games.json`, `popular.json`, `similar.json`, `upcoming.json` (and `platforms/ps5/`) | `https://cdn.jsdelivr.net/gh/boreale-labs/Atlas@data/platforms/ps4/games.json`… |
+| `platforms/<machine>/popular.json`, `games.json`, `similar.json` (the old machines: `nes`, `snes`, `gba`, `ps2`…) | `https://cdn.jsdelivr.net/gh/boreale-labs/Atlas@data/platforms/nes/popular.json`… |
+| `platforms.json` | `https://cdn.jsdelivr.net/gh/boreale-labs/Atlas@data/platforms.json` |
+| `links.json` | `https://cdn.jsdelivr.net/gh/boreale-labs/Atlas@data-stores/links.json` |
+| `index.json` | `https://cdn.jsdelivr.net/gh/boreale-labs/Atlas@data/index.json` |
 
 The files have moved twice: until 2026-10-30 the Switch's were at the
 branch's root (`popular.json`, `upcoming.json`…), then each platform's
@@ -52,7 +52,7 @@ and the trends; `retro/` made way for a folder a machine.
 
 `platforms.json` is the platforms' registry, `{"platforms": {id: {name,
 qid, igdb, aurore, kind}}}`: its Wikidata item, its IGDB platform (slug),
-[Aurore](https://github.com/JigSawFr/Aurore)'s id when Aurore runs there
+[Aurore](https://github.com/boreale-labs/Aurore)'s id when Aurore runs there
 (`switch`, `3ds`, `psv`, `ps4`…: the same ids), and its kind: `store`, `console`
 (a folder of its own but no store's data: the 3DS, whose eShop closed; the
 PS4 and the PS5, whose store Atlas does not read)
@@ -393,7 +393,7 @@ and `sales` was already absent on a day without one).
 ## The archives
 
 The `data` branch keeps only the last files. Every Monday's build also keeps
-them as a [release](https://github.com/JigSawFr/Atlas/releases), `data-YYYY-MM-DD` (`data-YYYY-MM-DD-2` if a
+them as a [release](https://github.com/boreale-labs/Atlas/releases), `data-YYYY-MM-DD` (`data-YYYY-MM-DD-2` if a
 release still holds the day's tag), tagged on the commit
 that made them: each file the branch had that day, attached on its own
 (`platforms/switch/popular.json` as `platforms-switch-popular.json`, a release's files having
@@ -413,14 +413,14 @@ The last week's files have addresses of their own, which follow each new
 release:
 
 ```
-https://github.com/JigSawFr/Atlas/releases/latest/download/switch-popular.json
-https://github.com/JigSawFr/Atlas/releases/download/data-2026-11-02/platforms-switch-games.json
-https://github.com/JigSawFr/Atlas/releases/download/data-2026-11-02/atlas-data-2026-11-02.zip
+https://github.com/boreale-labs/Atlas/releases/latest/download/switch-popular.json
+https://github.com/boreale-labs/Atlas/releases/download/data-2026-11-02/platforms-switch-games.json
+https://github.com/boreale-labs/Atlas/releases/download/data-2026-11-02/atlas-data-2026-11-02.zip
 ```
 
 Each file, and the zip, is attested:
 
 ```sh
-gh attestation verify switch-popular.json -R JigSawFr/Atlas
+gh attestation verify switch-popular.json -R boreale-labs/Atlas
 ```
 

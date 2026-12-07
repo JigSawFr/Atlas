@@ -47,7 +47,7 @@ LICENCES = [
     ("IGDB", "IGDB's API terms", "Data from IGDB.com"),
     ("Nlib", "as published by Nlib API (no terms stated)", "Nlib API"),
 ]
-OWN = ("CC0-1.0", "Atlas (github.com/JigSawFr/Atlas)")   # what Atlas makes of nothing but its own files
+OWN = ("CC0-1.0", "Atlas (github.com/boreale-labs/Atlas)")   # what Atlas makes of nothing but its own files
 SIZE_GROW = 2.0       # a file more than this many times last run's size is said
 SIZE_SHRINK = 0.5     # and one under this share of it
 SIZE_FLOOR = 50_000   # bytes, last run's or this run's, under which a file is not weighed

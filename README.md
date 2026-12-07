@@ -6,7 +6,7 @@
 
 **games&nbsp;·&nbsp;open&nbsp;data&nbsp;·&nbsp;platforms**
 
-[![test](https://github.com/JigSawFr/Atlas/actions/workflows/test.yml/badge.svg)](https://github.com/JigSawFr/Atlas/actions/workflows/test.yml)
+[![test](https://github.com/boreale-labs/Atlas/actions/workflows/test.yml/badge.svg)](https://github.com/boreale-labs/Atlas/actions/workflows/test.yml)
 [![status: early preview](https://img.shields.io/badge/status-early%20preview-orange.svg)](https://atlas.boreale.dev/status/?utm_source=github&utm_medium=readme)
 [![license: AGPLv3](https://img.shields.io/badge/license-AGPLv3-blue.svg)](LICENSE)
 
@@ -21,7 +21,7 @@
 Atlas charts video games from store to store: which are well known, which are read about more lately, what critics and players gave them, which come out soon, what each game is (its series, developers, publishers, genres) and which games are most like it. Plain JSON files, free to use, rebuilt every week with trends every day, from sources that need no account. No prices nor sales: they are not what Atlas is about.
 
 > [!WARNING]
-> **Early preview.** The files and the explorer are live and fed every day, but their coverage grows and a field can still be added; a field that changes meaning bumps its `schema`. [PlayShelf](https://github.com/JigSawFr/PlayShelf) reads the Switch's files for its Home tab; anything else may too.
+> **Early preview.** The files and the explorer are live and fed every day, but their coverage grows and a field can still be added; a field that changes meaning bumps its `schema`. [PlayShelf](https://github.com/boreale-labs/PlayShelf) reads the Switch's files for its Home tab; anything else may too.
 
 ## ✨ Features
 
@@ -38,7 +38,7 @@ Atlas charts video games from store to store: which are well known, which are re
 The [explorer](https://atlas.boreale.dev/?utm_source=github&utm_medium=readme) reads the same files you would: the best known games, the trends, the games coming soon, each game's sheet. Or read one yourself:
 
 ```sh
-curl https://cdn.jsdelivr.net/gh/JigSawFr/Atlas@data/platforms/switch/popular.json
+curl https://cdn.jsdelivr.net/gh/boreale-labs/Atlas@data/platforms/switch/popular.json
 ```
 
 ## 📖 Documentation
@@ -58,7 +58,7 @@ Atlas was called PlayInsights until 2026-10-30; the data's formats and paths did
 
 ## 🧭 How it's made
 
-[![Human-led, AI-assisted](https://raw.githubusercontent.com/JigSawFr/boreale/main/branding/badge-ai.svg)](https://boreale.dev/how/?utm_source=github&utm_medium=readme)
+[![Human-led, AI-assisted](https://raw.githubusercontent.com/boreale-labs/boreale/main/branding/badge-ai.svg)](https://boreale.dev/how/?utm_source=github&utm_medium=readme)
 
 Atlas is built by [JigSawFr](https://github.com/JigSawFr), a full-stack engineer who has shipped production software for years, with AI coding assistants as part of the toolbox.
 

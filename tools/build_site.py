@@ -46,7 +46,7 @@ from boreale_site import LANGUAGES, OG_LOCALES, fill, folder  # noqa: E402
 ATLAS = boreale.Site("atlas", os.environ.get("SITE_URL"))
 VERSIONS = {}  # the projects' latest releases, for the menu of Boréale's sites (main())
 SITE_URL = ATLAS.url
-GITHUB = "https://github.com/JigSawFr/Atlas"
+GITHUB = "https://github.com/boreale-labs/Atlas"
 # The platforms, in their order: those the data has are live, the others coming.
 PLATFORMS = [(p[0], p[1]) for p in platforms.STORES + platforms.CONSOLES] + [(p[0], p[1]) for p in platforms.RETRO]
 STORE_IDS = {p[0] for p in platforms.STORES + platforms.CONSOLES}   # the first group of the platform picker

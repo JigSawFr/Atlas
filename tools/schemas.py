@@ -304,7 +304,7 @@ def write(directory):
         target = os.path.join(directory, schema_path(path))
         os.makedirs(os.path.dirname(target), exist_ok=True)
         with open(target, "w", encoding="utf-8") as f:
-            json.dump({**KINDS[kind], "$id": f"https://cdn.jsdelivr.net/gh/JigSawFr/Atlas@data/{schema_path(path)}"},
+            json.dump({**KINDS[kind], "$id": f"https://cdn.jsdelivr.net/gh/boreale-labs/Atlas@data/{schema_path(path)}"},
                       f, ensure_ascii=False, indent=1)
             f.write("\n")
 
