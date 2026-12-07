@@ -11,7 +11,7 @@ Thanks for helping! For what Atlas publishes, see the [README](README.md); for w
 ## In short
 
 ```sh
-git clone --recursive https://github.com/JigSawFr/Atlas && cd Atlas
+git clone --recursive https://github.com/boreale-labs/Atlas && cd Atlas
 python3 -m unittest discover -s tests   # Python 3.12 or later, no package to install
 ruff check .                            # the F and E9 rules of ruff.toml
 npm ci && npm run check && npm run lint && npm test   # the explorer's script only

@@ -204,7 +204,7 @@ jobs:
           python3 tools/schemas.py publish data-branch
           tools/publish.sh data-branch "data: $(date -u +%Y-%m-%d)"
       # The week's files kept as a release, each and their zip attested
-      # (`gh attestation verify switch-popular.json -R JigSawFr/Atlas`).
+      # (`gh attestation verify switch-popular.json -R boreale-labs/Atlas`).
       - name: Archive
         id: archive
         continue-on-error: true

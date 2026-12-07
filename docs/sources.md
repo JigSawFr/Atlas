@@ -6,11 +6,11 @@ Where the data comes from, how Atlas asks for it, what happens when a source fai
 
 Each source is asked once a run, and what it answered is published as it
 came, only the fields Atlas uses, under `sources/<source>/` on the
-[`sources`](https://github.com/JigSawFr/Atlas/tree/sources) branch: the platforms' files are then made
+[`sources`](https://github.com/boreale-labs/Atlas/tree/sources) branch: the platforms' files are then made
 from these, asking nothing more (`tools/collect.py`). They were on the `data`
 branch until 2026-11-10 and left it because they weigh several hundred MB,
 which kept jsDelivr from serving that branch: read them from GitHub, at
-`https://raw.githubusercontent.com/JigSawFr/Atlas/sources/sources/<source>/<file>`
+`https://raw.githubusercontent.com/boreale-labs/Atlas/sources/sources/<source>/<file>`
 (the tools get both branches in one folder: `tools/data-branch.sh`). `index.json`,
 on `data`, still lists them with the others, and their schemas are with the
 others' in `schemas/`. A file larger than 15 MB is cut in parts
@@ -67,7 +67,7 @@ IGDB keeps its own pace (4 requests a second, its limit). A **429** waits what `
 at least, and is raised at once when it would be longer than half an hour; a **502, 503 or 504** waits what it
 says, or 5, 10, 20 seconds with some jitter. All the waits for one host in a run stop at 45 minutes: past
 that its refusals are raised, and the caller keeps the last run's file (see below), so a service that will not
-answer cannot hold the run. The requests say who asks (`Atlas/1.0 (https://github.com/JigSawFr/Atlas)`).
+answer cannot hold the run. The requests say who asks (`Atlas/1.0 (https://github.com/boreale-labs/Atlas)`).
 
 ## When a source fails
 

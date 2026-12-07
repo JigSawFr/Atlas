@@ -6,7 +6,7 @@
 
 ```sh
 git submodule update --init               # library/boreale-site, what Boréale's sites share
-git clone --depth 1 -b data https://github.com/JigSawFr/Atlas data   # the data branch
+git clone --depth 1 -b data https://github.com/boreale-labs/Atlas data   # the data branch
 python3 tools/build_site.py build data    # the pages, data/ and x/ (some 80 MB)
 python3 tools/check_site.py build         # links, catalogs, CSP, the explorer's shards, its size (Pages: 1 GB)
 python3 -m http.server -d build           # then http://localhost:8000/
@@ -358,8 +358,8 @@ The names come from `tech.py`'s `img`. The explorer (`explore.js`) draws:
 - The name opens the menu of Boréale's sites (boreale-site's `Site.switcher()` and `sites.json`), a popover placed by its `boreale.js`.
 - A link to another of them keeps the origin and carries `utm_source=atlas&utm_medium=nav` (`Site.links_out()`, over every page).
 - Unlike Lantern's, it shows no versions: the build reads nothing from boreale.dev.
-- **Branding**: the look is Boréale's (`branding/README.md` in JigSawFr/boreale), and so are the icons, the favicons and the preview image in `assets/`. They come from `branding/atlas/`, copied by its `tools/sync_branding.py`: change them there. The night, the aurora once at the top, Sora, Figtree and JetBrains Mono are served with the site.
-- What Boréale's sites share is [boreale-site](https://github.com/JigSawFr/boreale-site), the submodule `library/boreale-site`: the fonts; the marks (`marks/atlas.svg` is Atlas's: the frame in the aurora's colours, a folded map and the pole star in snow); `boreale.css` and `boreale.js` (the colours, the language menu and the menu of Boréale's sites); `chrome.css` and `chrome.js` (the page chrome: sky and aurora, header, sections, buttons, cards, band, footer); `lang.js`; `umami.js`; and the texts of the two menus. They are copied into `assets/` at the build (`boreale.copy_assets()`).
+- **Branding**: the look is Boréale's (`branding/README.md` in boreale-labs/boreale), and so are the icons, the favicons and the preview image in `assets/`. They come from `branding/atlas/`, copied by its `tools/sync_branding.py`: change them there. The night, the aurora once at the top, Sora, Figtree and JetBrains Mono are served with the site.
+- What Boréale's sites share is [boreale-site](https://github.com/boreale-labs/boreale-site), the submodule `library/boreale-site`: the fonts; the marks (`marks/atlas.svg` is Atlas's: the frame in the aurora's colours, a folded map and the pole star in snow); `boreale.css` and `boreale.js` (the colours, the language menu and the menu of Boréale's sites); `chrome.css` and `chrome.js` (the page chrome: sky and aurora, header, sections, buttons, cards, band, footer); `lang.js`; `umami.js`; and the texts of the two menus. They are copied into `assets/` at the build (`boreale.copy_assets()`).
 - `social-preview.html` is the source of `assets/social-preview.png`, taken with Chromium at 1280 × 640.
 
 ## Privacy, security and the audience

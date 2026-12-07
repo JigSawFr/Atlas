@@ -16,7 +16,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-AGENT = "Atlas/1.0 (https://github.com/JigSawFr/Atlas)"
+AGENT = "Atlas/1.0 (https://github.com/boreale-labs/Atlas)"
 SPARQL = "https://query.wikidata.org/sparql"
 MAX_WAIT = 1800        # seconds a rate-limited service is waited for, at most, in one go
 WAIT_BUDGET = 2700     # seconds all a run's waits for one host come to, at most: past it the host's refusals are raised at once
