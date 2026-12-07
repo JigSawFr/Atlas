@@ -49,7 +49,7 @@ PY
 (cd "$out" && sha256sum -- * > ../SHA256SUMS.txt && mv ../SHA256SUMS.txt . && cat SHA256SUMS.txt)
 
 files=$(wc -l < "$list" | tr -d ' ')
-notes="Atlas' data files as published on $day: $files files, those of the \`data\` branch but the catalogs of \`sources/\` that every build collects again (\`platforms/switch/popular.json\` is \`platforms-switch-popular.json\` here; the zip keeps the folders). Their format is in the README."
+notes="Atlas' data files as published on $day: $files files, those of the \`data\` branch but the catalogs of \`sources/\` that every build collects again (\`platforms/switch/popular.json\` is \`platforms-switch-popular.json\` here; the zip keeps the folders). Their format is in docs/data-files.md."
 # The releases of an earlier run of this day, and the drafts left by a run
 # that failed half way (the release made, not all its files sent), are of no
 # use: deleted by id if GitHub lets us. It does not always: a draft answered

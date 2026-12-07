@@ -25,7 +25,7 @@
 
 <!-- CI already runs the unit tests, actionlint on the workflows and the schemas check against the data branch: not repeated here. Say what was run beyond CI, and what could not be checked. -->
 
-- [ ] A new field keeps `schema` and is in `tools/schemas.py` and the README (a field that changes meaning bumps the schema)
-- [ ] A new platform or source is in the README's tables and in `plans/atlas/` if it is still open
+- [ ] A new field keeps `schema` and is in `tools/schemas.py` and `docs/data-files.md` (a field that changes meaning bumps the schema)
+- [ ] A new platform or source is in the tables of `docs/` and in `plans/atlas/` if it is still open
 
 Merge: squash
